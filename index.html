@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Andrew Lopez portfolio</title>
+<meta name="claude:search" content="A one-page electrical engineering portfolio with two circuit boards shown as 3D models you can turn. Visitors press the buttons on a purple game controller board to see which pin each one uses, and light up the sections of a green Micromouse maze robot board. Also has a temperature logger project, work experience, skills and contact links.">
+<meta name="description" content="Andrew Lopez, electrical engineering student at Cal Poly Pomona. Circuit board projects you can turn in 3D.">
+<style>
+@font-face{font-family:Saira;font-weight:400;src:url(saira-400.woff2);font-display:swap}
+@font-face{font-family:Saira;font-weight:600;src:url(saira-600.woff2);font-display:swap}
+@font-face{font-family:"Saira Condensed";font-weight:700;src:url(saira-condensed-700.woff2);font-display:swap}
+:root{color-scheme:light;--violet:#d2bcff;--ink:#1c0745;--green:#0a3d25;--mint:#8ff0b5;--copper:#f0a878;--paper:#fff}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:var(--violet);color:var(--ink);font:400 17px/1.55 Saira,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(56px,8vw,112px) max(5vw,18px)}.in{max-width:1240px;margin:auto}
+h1,h2,h3,p,dl,dd,figure{margin:0}h1,h2{font-family:"Saira Condensed",Saira,"Arial Narrow",sans-serif;font-weight:700;letter-spacing:-.01em}
+h2{font-size:clamp(44px,7vw,88px);line-height:.95;text-wrap:balance}h3{font-size:20px;font-weight:600;line-height:1.25;margin-bottom:6px}
+p{max-width:60ch}.lead{font-size:clamp(18px,1.7vw,21px)}img{display:block;max-width:100%;height:auto}a{color:inherit;text-underline-offset:4px}
+button{font:600 16px/1.2 Saira,Arial,sans-serif;color:inherit;cursor:pointer;min-height:44px;border-radius:8px}
+.acts{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.acts>*{display:inline-flex;align-items:center;min-height:50px;padding:12px 24px;border-radius:8px;font:600 17px/1.2 Saira,Arial,sans-serif;text-decoration:none;border:2px solid var(--ink);background:var(--ink);color:#fff}.acts>a:hover{background:#3d1c86}.acts>.line{background:none;color:var(--ink)}.acts>.line:hover{background:#e6daff}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.view{position:relative;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}.view:active{cursor:grabbing}.view canvas{position:absolute;inset:0;display:block;touch-action:pan-y}
+.view img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.view.on img{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+
+<style>
+nav{display:flex;flex-wrap:wrap;gap:0 26px;padding:14px max(5vw,18px);font-weight:600;position:relative;z-index:2}nav a{padding:10px 0;text-decoration:none}nav a:hover{text-decoration:underline}nav span{margin-right:auto;padding:10px 0}
+.hero{position:relative;overflow:clip;padding:0 max(5vw,18px) 34px}
+h1{font-size:clamp(66px,17.6vw,292px);line-height:.8;text-align:center;white-space:nowrap;color:var(--ink);margin-top:clamp(6px,1vw,16px)}
+.hero .view{height:clamp(290px,49vw,640px);margin:clamp(-130px,-6.4vw,-22px) calc(-1*max(5vw,18px)) 0}
+.foot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);gap:22px 48px;align-items:end;max-width:1240px;margin:auto;position:relative}
+.read{background:var(--ink);color:#fff;border-radius:12px;padding:16px 18px;width:min(100%,430px);justify-self:end}
+.read output{display:flex;justify-content:space-between;gap:16px;align-items:baseline;font-weight:600;font-size:21px;min-height:34px}.read output b{color:var(--copper);font-weight:600}
+.read div{display:flex;gap:10px;margin-top:12px}.read button{flex:1;background:#3d1c86;border:0;color:#fff;padding:10px 14px}.read button:hover{background:#5630ab}
+.note{font-size:14px;margin-top:10px;color:#d9ccf5}
+@media(max-width:760px){.foot{grid-template-columns:minmax(0,1fr)}.read{justify-self:stretch;width:100%}nav{gap:0;font-size:14px;justify-content:space-between}nav span{display:none}h1{margin-top:10px}}
+</style>
+<header id="top"><nav><span>Electrical engineering</span><a href="#controller">Controller</a><a href="#micromouse">Micromouse</a><a href="#logger">Logger</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav></header>
+<main>
+<section class="hero">
+<h1>Andrew Lopez</h1>
+<div class="view" id="v1"><img src="controller-3d.webp" alt="3D model of a purple circuit board shaped like a game controller, with buttons and two analog sticks"></div>
+<div class="foot">
+<div><p class="lead">I'm an electrical engineering student at Cal Poly Pomona, graduating in May 2028. I design circuit boards, and this is my game controller. Turn it around and press its buttons.</p>
+<p class="acts" style="margin-top:20px"><a href="Andrew_Lopez_Resume.pdf" target="_blank">Résumé</a><a class="line" href="https://www.linkedin.com/in/andrew-lopez-174923365/" target="_blank" rel="noopener">LinkedIn</a></p></div>
+<div class="read"><output id="out" aria-live="polite"><span>Press any button</span><b></b></output><div><button id="next" type="button">Next button</button><button id="bare" type="button" aria-pressed="false">Remove parts</button></div>
+<p class="note">3D model from my KiCad files. The real boards aren't soldered yet.</p></div>
+</div></section>
+
+<style>
+.white{background:var(--paper)}
+.top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:28px 64px;align-items:end}
+.duo{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(28px,5vw,72px);margin-top:clamp(36px,5vw,64px);align-items:center}
+.duo img{border-radius:12px;width:100%}figcaption{font-size:15px;margin-top:10px}
+.facts{display:grid;gap:26px}
+.spec{display:flex;flex-wrap:wrap;gap:18px 52px;margin-top:clamp(36px,5vw,64px);padding-top:22px;border-top:3px solid var(--ink)}.spec div{display:flex;flex-direction:column-reverse}
+.spec dd{font:700 clamp(44px,6vw,76px)/1 "Saira Condensed",Saira,sans-serif;white-space:nowrap}
+@media(max-width:820px){.top,.duo{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band white" id="controller"><div class="in">
+<div class="top"><h2>The board is the controller</h2><p class="lead">Most gamepads hide a small board inside a shell. I shaped mine so you hold the board itself, drew it in KiCad, and had it made by JLCPCB.</p></div>
+<div class="duo">
+<figure><img src="controller-photo.webp" width="1100" height="757" loading="lazy" alt="Photo of the bare purple controller board on a metal table"><figcaption>The real board, back from the factory.</figcaption></figure>
+<div class="facts">
+<div><h3>How it works</h3><p>An Arduino Pro Micro reads every control. Each button connects its own pin to ground when pressed. Each stick is a pair of variable resistors, read as two voltages.</p></div>
+<div><h3>What I got wrong</h3><p>The header rows don't match the Pro Micro's spacing or pin order, so it can't plug straight in. Jumper wires solve it on this version. Next time I'll check the footprint against the real part before ordering.</p></div>
+<div><h3>What's next</h3><p>Solder it, test each button and stick, then write the firmware.</p></div>
+</div></div>
+<dl class="spec"><div><dt>buttons</dt><dd>14</dd></div><div><dt>analog sticks</dt><dd>2</dd></div><div><dt>copper layers</dt><dd>2</dd></div><div><dt>millimeters</dt><dd>152 × 110</dd></div></dl>
+</div></section>
+
+<style>
+.green{background:var(--green);color:#fff;overflow:clip}
+.mm{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,6fr);gap:clamp(20px,4vw,56px);align-items:center;margin-top:clamp(20px,3vw,40px)}
+.mm .view{height:clamp(400px,62vw,760px);margin-left:-4vw}
+.tabs{display:grid;gap:10px}
+.tabs button{display:block;width:100%;text-align:left;background:#0f5030;border:0;padding:16px 18px;border-radius:10px;color:#fff;transition:background .2s}.tabs button:hover{background:#15633d}
+.tabs b{display:block;font-size:20px;font-weight:600}.tabs span{display:block;font-weight:400;line-height:1.5;margin-top:4px}
+.tabs [aria-pressed=true]{background:var(--mint);color:#052616}
+.end{margin-top:clamp(28px,4vw,56px);padding-top:22px;border-top:3px solid var(--mint)}
+@media(max-width:820px){.mm{grid-template-columns:minmax(0,1fr)}.mm .view{margin-left:0}}
+</style>
+<section class="band green" id="micromouse"><div class="in">
+<div class="top"><h2>Micromouse, a robot for mazes</h2><p class="lead">A robot meant to find its own way through a maze. I worked on it with a five-person IEEE student team from September 2025 to May 2026, on the KiCad schematics, the soldering and the wiring checks.</p></div>
+<div class="mm">
+<div class="view" id="v2"><img src="micromouse-3d.webp" loading="lazy" alt="3D model of the green Micromouse circuit board with sensors at the front and connectors at the back"></div>
+<div class="tabs" id="tabs">
+<button type="button" data-g="^(LED[1-4]|Q[2468])$" aria-pressed="true"><b>See the walls</b><span>Four infrared LEDs shine outward. Four phototransistors measure how much light bounces back.</span></button>
+<button type="button" data-g="^J[89]$" aria-pressed="false"><b>Think</b><span>An STM32F411 Nucleo board plugs into these two long sockets and runs the robot.</span></button>
+<button type="button" data-g="^(U2|J3|J4)$" aria-pressed="false"><b>Move</b><span>An L293D chip drives two 6 V gearmotors. Encoders on the motors count wheel rotation.</span></button>
+<button type="button" data-g="^(J1|SW1|U1|C[23456])$" aria-pressed="false"><b>Stay powered</b><span>The battery feeds the motors, and a regulator makes 3.3 V for the electronics.</span></button>
+</div></div>
+<div class="top end"><h3 style="font-size:clamp(22px,2.6vw,30px);margin:0">It didn't work in time, so we didn't compete at UCLA.</h3><p>The board is 105 × 120 mm with two copper layers, and the full parts list came to about $113.</p></div>
+</div></section>
+
+<style>
+.orange{background:var(--copper)}
+.bus{margin-top:clamp(32px,4vw,56px)}
+.chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,2vw,28px)}
+.chip{position:relative;background:var(--ink);color:#fff;border-radius:10px;padding:18px 18px 20px;margin-bottom:46px}
+.chip b{display:block;font:700 clamp(24px,3vw,38px)/1 "Saira Condensed",Saira,sans-serif;overflow-wrap:anywhere}.chip span{display:block;margin-top:8px;font-size:16px;line-height:1.4}
+.chip::before,.chip::after{content:"";position:absolute;top:100%;width:4px;background:var(--ink)}.chip::before{left:34%;height:46px}.chip::after{left:62%;height:82px}
+.wire{position:relative;height:4px;background:var(--ink);margin-bottom:32px}.wire i{position:absolute;top:-5px;left:0;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--ink);animation:go 5s linear infinite}.wire+.wire i{animation-delay:-2.5s}
+.wire em{position:absolute;right:0;top:8px;font-style:normal;font-size:15px;font-weight:600}@keyframes go{to{left:calc(100% - 14px)}}
+@media(max-width:700px){.chips{grid-template-columns:repeat(2,minmax(0,1fr))}.chip{padding:14px;margin-bottom:0}.chip::before,.chip::after{display:none}.wires{margin-top:30px}}
+</style>
+<section class="band orange" id="logger"><div class="in">
+<div class="top"><h2>A temperature logger on two wires</h2><p class="lead">For my microcontrollers class in November 2026, I built a logger that reads the temperature, saves it and shows it on a screen. Everything shares one I2C bus.</p></div>
+<div class="bus"><div class="chips">
+<div class="chip"><b>PIC18F46K22</b><span>The microcontroller. Its MSSP module runs the bus.</span></div>
+<div class="chip"><b>TC74</b><span>Measures the temperature.</span></div>
+<div class="chip"><b>24LC256</b><span>EEPROM that stores the readings.</span></div>
+<div class="chip"><b>LCD</b><span>Shows the readings.</span></div></div>
+<div class="wires"><div class="wire"><i></i><em>SDA, data</em></div><div class="wire"><i></i><em>SCL, clock</em></div></div></div>
+</div></section>
+
+<style>
+.jobs{margin-top:clamp(28px,4vw,52px);border-top:3px solid var(--ink)}
+.job{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) 200px;gap:6px 40px;padding:22px 0;border-bottom:1px solid #b9aad8}.job h3{font-size:22px;margin:0}.job h3 span{display:block;font-weight:400;font-size:16px}.job time{text-align:right;white-space:nowrap}
+.ab{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 40px;margin-top:clamp(36px,5vw,64px)}
+@media(max-width:820px){.job{grid-template-columns:minmax(0,1fr)}.job time{text-align:left;order:-1;font-size:15px}.ab{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band white" id="experience"><div class="in"><h2>Beyond the boards</h2>
+<div class="jobs">
+<div class="job"><h3>Treasurer<span>IEEE Student Branch, Cal Poly Pomona</span></h3><p>I manage a budget of about $7,000 a year and plan it with 11 other officers.</p><time>August 2026 to now</time></div>
+<div class="job"><h3>Captain<span>Apple Valley Storm, semi-pro soccer</span></h3><p>I lead a team of about 60 players and carry messages between them and the coaches.</p><time>September 2025 to now</time></div>
+<div class="job"><h3>Barber<span>CutzByDrew, my own business</span></h3><p>I cut hair for more than 15 clients a week and handle the scheduling and payments myself.</p><time>2022 to now</time></div>
+<div class="job"><h3>Plumbing and construction laborer<span>2020 Plumbing and Heating</span></h3><p>I installed whole-home plumbing with a seven-person crew and laid out pipe runs from construction drawings.</p><time>Summer 2024</time></div>
+</div>
+<div class="ab"><div><h3>Design and simulation</h3><p>KiCad, OrCAD, PSpice, LTspice, Multisim</p></div><div><h3>Programming</h3><p>C, Embedded C, C++, MATLAB</p></div><div><h3>Hardware</h3><p>STM32, PIC18, I2C, oscilloscope, multimeter, function generator</p></div><div><h3>Languages</h3><p>English and Spanish, with the California Seal of Biliteracy</p></div></div>
+</div></section>
+<style>
+.say .mail{display:block;font:700 clamp(27px,6.1vw,84px)/1.05 "Saira Condensed",Saira,sans-serif;margin:20px 0 26px;text-decoration-thickness:3px;overflow-wrap:anywhere}
+footer{background:var(--ink);color:#fff;padding:22px max(5vw,18px);display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;font-size:15px}
+</style>
+<section class="band say" id="contact"><div class="in"><h2>Say hello</h2>
+<a class="mail" href="mailto:lopez.r.andrew11@gmail.com">lopez.r.andrew11@gmail.com</a>
+<div class="acts"><button type="button" id="copy">Copy email</button><a class="line" href="Andrew_Lopez_Resume.pdf" target="_blank">Résumé</a><a class="line" href="https://www.linkedin.com/in/andrew-lopez-174923365/" target="_blank" rel="noopener">LinkedIn</a></div>
+</div></section>
+</main>
+<footer><span>Andrew Lopez</span><a href="#top">Back to top</a></footer>
+<script src="three.min.js"></script><script src="boards.js"></script><script src="viewer.js"></script>
+<script>{
+const $=i=>document.getElementById(i),names={'Back button':'Back',MenuButton:'Menu',LeftButton:'Left shoulder',RightButton:'Right shoulder',LeftTrigger:'Left trigger',RightTrigger:'Right trigger',LeftStick:'Left stick',RightStick:'Right stick',Up:'D-pad up',Down:'D-pad down',Left:'D-pad left',Right:'D-pad right'};
+const start=(id,opt)=>{try{const v=boardViewer($(id),BOARDS[opt.board],opt);$(id).classList.add('on');return v}catch(e){return null}};
+const show=p=>{const [a,b]=$('out').children;a.textContent=names[p.val]||p.val+' button';b.textContent=(p.nets.length>1?'pins ':'pin ')+p.nets.join(' and ')};
+let on=true;const pick=p=>{if(!on)toggle();show(p);one.press(p.ref);at=list.indexOf(p)};
+const one=start('v1',{board:'controller',edge:'#cbb9a0',glow:'#f0843c',rx:-.62,ry:.0,fit:1.12,pick});
+const order=['SW10','SW8','SW11','SW9','RV2','SW14','SW12','SW13','SW2','SW3','RV1','SW1','SW4','SW5','SW6','SW7'],list=order.map(r=>BOARDS.controller.parts.find(p=>p.ref===r));let at=-1;
+function toggle(){on=!on;one&&one.parts(on);$('bare').textContent=on?'Remove parts':'Add parts'}
+$('next').onclick=()=>{const p=list[(at+1)%list.length];if(one)pick(p);else{show(p);at=list.indexOf(p)}};
+$('bare').onclick=toggle;if(!one)$('bare').hidden=true;
+$('bare').removeAttribute('aria-pressed');
+const two=start('v2',{board:'micromouse',edge:'#c9c08f',glow:'#ffb02e',rx:-.55,ry:-.25,rz:.12,fit:1.2});
+const tabs=[...$('tabs').children],sel=b=>{tabs.forEach(t=>t.setAttribute('aria-pressed',t===b));two&&two.group(new RegExp(b.dataset.g))};
+tabs.forEach(b=>b.onclick=()=>sel(b));sel(tabs[0]);
+$('copy').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText('lopez.r.andrew11@gmail.com');b.textContent='Copied'}catch(x){b.textContent='Select the address above to copy it'}setTimeout(()=>b.textContent='Copy email',2000)};
+window.views={one,two};
+}</script>
+</body></html>
